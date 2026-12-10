@@ -9,9 +9,6 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [
-    "onView:stressWiper.view"
-  ],
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
