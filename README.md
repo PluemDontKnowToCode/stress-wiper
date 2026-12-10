@@ -55,6 +55,12 @@ yarn watch
 
 Press `F5` in VS Code to launch an Extension Development Host. Use `yarn compile` to run a build and `yarn lint` to check the source.
 
+## Disclaimer
+
+Rights for bundled visual and audio assets belong to their respective owners.
+
+If you are a rights holder and want an asset removed or replaced, please open an [issue](https://github.com/PluemDontKnowToCode/stress-wiper/issues).
+
 ## Author
 
 Created by [ME](https://github.com/PluemDontKnowToCode).
