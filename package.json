@@ -10,32 +10,32 @@
     "Other"
   ],
   "activationEvents": [
-    "onView::myExtensionSidebar"
+    "onView:stressWiper.view"
   ],
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
       "title": "Stress Wiper",
       "properties": {
-        "images.noError": {
+        "stressWiper.images.noErrors": {
           "type": "string",
           "default": "",
-          "description": ""
+          "description": "Image used when there are no Error diagnostics."
         },
-        "image.someError": {
+        "stressWiper.images.someErrors": {
           "type": "string",
           "default": "",
-          "description": ""
+          "description": "Image used when there are 1-6 Error diagnostics."
         },
-        "image.manyError": {
+        "stressWiper.images.manyErrors": {
           "type": "string",
           "default": "",
-          "description": ""
+          "description": "Image used when there are 7 or more Error diagnostics."
         },
-        "sound.path": {
+        "stressWiper.sound.path": {
           "type": "string",
           "default": "",
-          "description": ""
+          "description": "Sound played when the smash button is clicked."
         }
       }
     },

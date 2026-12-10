@@ -1,4 +1,3 @@
-import { config } from 'process';
 import * as vscode from 'vscode'
 import { getNonce, getTotalErrorCount } from '../helper';
 import * as path from 'node:path'
@@ -6,7 +5,7 @@ import * as fs from 'node:fs';
 
 export class SmashButtonViewProvider implements vscode.WebviewViewProvider
 {
-    public static readonly viewType = 'StressWiper.view';
+    public static readonly viewType = 'stressWiper.view';
     readonly warnedSetting = new Set<string>();
 
 
@@ -73,13 +72,13 @@ export class SmashButtonViewProvider implements vscode.WebviewViewProvider
             vscode.Uri.joinPath(this.extensionUri, 'media','main.js')
         );
         const styleUri = webview.asWebviewUri(
-            vscode.Uri.joinPath(this.extensionUri, 'media', 'style.css')
+            vscode.Uri.joinPath(this.extensionUri, 'media', 'stype.css')
         )
         const soundUri = this.getSoundUri(webview);
         const nonce = getNonce();
 
         return `
-            <DOCTYPE html>
+            <!DOCTYPE html>
             <html lang="en">
             <head>
                 <meta charset="UTF-8" />
@@ -110,7 +109,7 @@ export class SmashButtonViewProvider implements vscode.WebviewViewProvider
 
         const configUri = this.getConfiguredAssetUri(`images.${settingName}`);
         const imageUri = configUri ?? vscode.Uri.joinPath(
-            this.extensionUri, 'resources', `error${imageIndex}.jpg`
+            this.extensionUri, 'resources', `error${imageIndex + 1}.jpg`
         )
         return this.getWebviewAssetUri(webview, imageUri);
     }
@@ -182,7 +181,7 @@ export class SmashButtonViewProvider implements vscode.WebviewViewProvider
 
         const config = vscode.workspace.getConfiguration('stressWiper')
         const settingNames = [
-            'images.noError',
+            'images.noErrors',
             'images.someErrors',
             'images.manyErrors',
             'sound.path'
